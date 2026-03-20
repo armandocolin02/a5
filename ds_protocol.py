@@ -44,3 +44,15 @@ def format_bio(user_token, bio_text, time):
     return {"token": user_token, "bio": {"entry": bio_text, "timestamp": str(time)}}
 
 
+def format_dm_send(user_token, message_text, target_user):
+    payload = {
+        "token": user_token,
+        "directmessage": {
+            "entry": message_text,
+            "recipient": target_user,
+            "timestamp": str(time.time())
+        }
+    }
+
+    return json.dumps(payload)
+
