@@ -10,7 +10,7 @@
 
 import json
 from collections import namedtuple
-
+import time
 # Namedtuple to hold the values retrieved from json messages.
 # TODO: update this named tuple to use DSP protocol keys
 DataTuple = namedtuple('DataTuple', ['type','message','token'])
@@ -63,3 +63,12 @@ def format_dm_request(secret_token, request_type):
     }
     return json.dumps(network_package)
 
+def extract_msgs(server_text):
+    try:
+        dict_trans = json.loads(server_text)
+        if dict_trans.get("response", {}).get("type") == "ok":
+            return dict_trans.get("response", {}).get("messages", [])
+    except Exception:
+        pass
+
+    return []
