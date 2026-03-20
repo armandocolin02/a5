@@ -30,3 +30,10 @@ def test_my_messenger():
     for msg in new_stuff:
         print(f" - {msg.recipient} said: {msg.message}")
 
+    print("\n --- testing retrieve all ---")
+    all_stuff = messenger.retrieve_all()
+    print(f"found {len(all_stuff)} total messages in history")
+
+if __name__ == "__manin__":
+    test_my_messenger()
+
