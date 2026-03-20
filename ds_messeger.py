@@ -6,6 +6,8 @@
 # ccolinme@uci.edu
 # 56964382
 
+import socket
+
 def send(server:str, port:int, username:str, password:str, message:str, bio:str=None):
   '''
   The send function joins a ds server and sends a message, bio, or both
@@ -57,4 +59,16 @@ def send(server:str, port:int, username:str, password:str, message:str, bio:str=
       return False
 
 
+def send_to_server(server, port, json_msg):
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+            sock.connect((server,port))
+
+            msg_bytes = (json_msg + '\r\n').encode('utf-8')
+            sock.sendall(msg_bytes)
+
+            response = sock.recv(4096).decode('utf-8')
+            return response
+    except Exception:
+        return None
 
