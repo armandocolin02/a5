@@ -56,3 +56,10 @@ def format_dm_send(user_token, message_text, target_user):
 
     return json.dumps(payload)
 
+def format_dm_request(secret_token, request_type):
+    network_package = {
+        "token": secret_token,
+        "directmessage": request_type
+    }
+    return json.dumps(network_package)
+
