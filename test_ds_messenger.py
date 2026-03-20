@@ -24,4 +24,9 @@ def test_my_messenger():
     else:
         print("not able to send")
 
+    print("\n--- testing retrive new ---")
+    new_stuff = messenger.retrieve_new()
+    print(f"Found {len(new_stuff)} new message s ")
+    for msg in new_stuff:
+        print(f" - {msg.recipient} said: {msg.message}")
 
