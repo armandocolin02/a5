@@ -64,11 +64,4 @@ def send_to_server(server, port, json_msg):
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
             sock.connect((server,port))
 
-            msg_bytes = (json_msg + '\r\n').encode('utf-8')
-            sock.sendall(msg_bytes)
-
-            response = sock.recv(4096).decode('utf-8')
-            return response
-    except Exception:
-        return None
-
+            msg_bytes = (json_msg + '
